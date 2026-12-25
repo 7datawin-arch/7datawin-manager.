@@ -8,6 +8,15 @@
 | `somaliadmin.substack.com` | Structured courses (`Baro Substack`, Loom video lessons) and `AI Automation` | **Posts tab** organized by section (`Baro Substack`, `AI Automation`) | Deep Navy (`#0F172A`) + Sky Accent (`#38BDF8`) + Warm Yellow (`#FACC15`) |
 | `somalilibrary.substack.com` | Somali book library & reading companion | Cross-promoted in standing CTAs | — |
 
+## Third-Party Audiobook Attribution Rule (`dhegeysobuug.substack.com`)
+
+When an audiobook's voice or recording belongs to a third-party creator/channel (e.g., `Maracadde Show`):
+
+- **Never** display their YouTube link as a bare raw URL (`YouTube Playlist: https://...`) or imply the channel belongs to the publication owner.
+- **Always** credit the rights holder explicitly in natural Somali with a short clickable hyperlink on the creator/channel name:
+  - `🎙️ **Xuquuqda duubista iyo codka waxaa iska leh:** [Maracadde Show](https://www.youtube.com/playlist?list=...)`
+- Format all external playlist links as short clickable text links rather than raw URLs.
+
 ## Non-Destructive Cleanup Rules
 
 Never delete posts, sections, or subscribers when tidying a publication:

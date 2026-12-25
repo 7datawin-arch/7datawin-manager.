@@ -12,9 +12,10 @@ Publish clean, mobile-friendly, algorithm-ready Somali Substack posts, video cou
 1. **Route to the right publication and tab** (details in [references/publications-and-ctas.md](references/publications-and-ctas.md)):
    - `dhegeysobuug.substack.com` -> Exclusively Somali audiobooks uploaded via the **Podcast tab / Podcasting Manager**, never plain text posts with inserted audio.
    - `somaliadmin.substack.com` -> Structured courses (Loom video series) and `AI Automation` posts; always promote `https://github.com/Faratoon` in AI Automation posts, drafts, and CTAs.
-2. **Non-destructive cleanup only**: Unpublish off-topic posts back to **Drafts** and hide unused navigation tabs in **Settings**. Never delete posts, sections, or subscribers.
-3. **Human Somali style**: Write concise, warm Somali with light emojis—short hook, scannable bullets or numbered episodes, zero filler.
-4. **Always include visuals & CTAs**: Pair each post or lesson with a lightweight ~3s looping promo GIF or a small Somali topic infographic, and end with the standing Somali CTA block (`dhegeysobuug.substack.com`, `somalilibrary.substack.com`, `somaliadmin.substack.com`, `https://github.com/Faratoon` where relevant, `@audiosomalibooks`, `@Somalibooks`).
+2. **Third-party audiobook attribution (permanent rule)**: When an audiobook recording or voice belongs to a third party (such as `Maracadde Show`), NEVER display their YouTube playlist as a bare raw URL (`YouTube Playlist: https://...`) or present it as the publication owner's own YouTube channel. Always explicitly credit the voice/recording rights holder in natural Somali with a short, clean clickable hyperlink on their name—for example: `Xuquuqda duubista iyo codka waxaa iska leh: [Maracadde Show](https://youtube.com/playlist?list=...)`.
+3. **Non-destructive cleanup only**: Unpublish off-topic posts back to **Drafts** and hide unused navigation tabs in **Settings**. Never delete posts, sections, or subscribers.
+4. **Human Somali style**: Write concise, warm Somali with light emojis—short hook, scannable bullets or numbered episodes, zero filler.
+5. **Always include visuals & CTAs**: Pair each post or lesson with a lightweight ~3s looping promo GIF or a small Somali topic infographic, and end with the standing Somali CTA block (`dhegeysobuug.substack.com`, `somalilibrary.substack.com`, `somaliadmin.substack.com`, `https://github.com/Faratoon` where relevant, `@audiosomalibooks`, `@Somalibooks`).
 
 ## Workflow Selection
 

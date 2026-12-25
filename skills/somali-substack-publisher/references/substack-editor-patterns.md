@@ -16,7 +16,12 @@ For `dhegeysobuug.substack.com`:
 1. Open **Dashboard → Podcast → New episode** (not **Posts → New post**).
 2. Upload the audio file in the Podcasting Manager audio uploader and set the episode number/season.
 3. Add a lightweight ~3s looping promo GIF (`scripts/make_promo_gif.py`) with proportional cover art (zero cropping).
-4. Keep episode notes concise and algorithm-friendly: short hook (1–2 sentences), numbered episode list, playlist link, author/narrator credits, and standing Somali CTA. Avoid filler paragraphs.
+4. Keep episode notes concise and algorithm-friendly: short hook (1–2 sentences), numbered episode list, clean clickable playlist/rights attribution, author credit, and standing Somali CTA. Avoid filler paragraphs.
+5. **Third-party voice/recording rights attribution**:
+   - NEVER paste a third-party YouTube playlist as a bare raw URL (`YouTube Playlist: https://...`) or make it look like the publication owner's own YouTube channel.
+   - Always credit the voice/recording rights holder explicitly in natural Somali and place the YouTube URL as a short clickable hyperlink on their name:
+     - `🎙️ **Xuquuqda duubista iyo codka waxaa iska leh:** [Maracadde Show](https://www.youtube.com/playlist?list=...)`
+   - Never display raw long `https://...` URLs in episode notes; always use short, clean clickable text links.
 
 ## 3. Visuals & Infographics
 

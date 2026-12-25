@@ -46,6 +46,14 @@ def is_valid_http_url(url: str) -> bool:
         return False
 
 
+def is_youtube_url(url: str) -> bool:
+    try:
+        host = urlparse(url).netloc.lower()
+        return host in ("youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be")
+    except Exception:
+        return False
+
+
 def build_cta_html(include_github: bool = True) -> str:
     items = [
         f'🎧 <strong>Buugaag Cod ah (Audiobooks):</strong> <a href="{STANDING_LINKS["dhegeysobuug"]}">dhegeysobuug.substack.com</a>',
@@ -237,8 +245,11 @@ def render_audiobook(data: dict[str, Any]) -> tuple[str, str, list[str]]:
     hook = str(data.get("hook", "")).strip()
     episodes = data.get("episodes", [])
     playlist_url = str(data.get("playlistUrl", "")).strip()
+    playlist_label = str(data.get("playlistLabel", "")).strip()
+    podcast_url = str(data.get("podcastUrl", "")).strip()
     author = str(data.get("author", "")).strip()
-    narrator = str(data.get("narrator", "")).strip()
+    rights_holder = str(data.get("rightsHolder") or data.get("narrator") or "").strip()
+    third_party = data.get("thirdPartyRecording")
     promo_gif = str(data.get("promoGifUrl", "")).strip()
 
     if not hook:
@@ -247,10 +258,20 @@ def render_audiobook(data: dict[str, Any]) -> tuple[str, str, list[str]]:
         errors.append("Provide a numbered list of episodes in 'episodes'")
     if playlist_url and not is_valid_http_url(playlist_url):
         errors.append("Invalid 'playlistUrl'")
+    if podcast_url and not is_valid_http_url(podcast_url):
+        errors.append("Invalid 'podcastUrl'")
     if promo_gif and not is_valid_http_url(promo_gif):
         errors.append("Invalid 'promoGifUrl'")
     if not author:
         errors.append("Missing required field: 'author'")
+
+    # Default to third-party attribution whenever an external YouTube URL is used unless explicitly False
+    is_third_party = bool(third_party) if third_party is not None else is_youtube_url(playlist_url)
+    if is_third_party and playlist_url and not rights_holder:
+        errors.append(
+            "Third-party/YouTube audiobook links require 'rightsHolder' (or 'narrator') "
+            "so the voice/recording owner is explicitly credited."
+        )
 
     html_parts = [f"<p>{html.escape(hook)}</p>"]
     md_parts = [hook, ""]
@@ -273,17 +294,45 @@ def render_audiobook(data: dict[str, Any]) -> tuple[str, str, list[str]]:
     html_parts.append("<ol>\n" + "\n".join(ol_items) + "\n</ol>")
     md_parts.append("")
 
-    if playlist_url:
+    # Never render bare raw URLs; always use clean clickable hyperlinks and explicit third-party rights attribution
+    if is_third_party and rights_holder:
+        if playlist_url:
+            html_parts.append(
+                f'<p><strong>🎙️ Xuquuqda duubista iyo codka waxaa iska leh:</strong> '
+                f'<a href="{html.escape(playlist_url, quote=True)}" target="_blank" rel="noopener">'
+                f'{html.escape(rights_holder)}</a></p>'
+            )
+            md_parts.append(
+                f"**🎙️ Xuquuqda duubista iyo codka waxaa iska leh:** [{rights_holder}]({playlist_url})"
+            )
+        else:
+            html_parts.append(
+                f"<p><strong>🎙️ Xuquuqda duubista iyo codka waxaa iska leh:</strong> "
+                f"{html.escape(rights_holder)}</p>"
+            )
+            md_parts.append(f"**🎙️ Xuquuqda duubista iyo codka waxaa iska leh:** {rights_holder}")
+        md_parts.append("")
+    elif playlist_url:
+        link_label = playlist_label or "Dhegeyso dhammaan qaybaha (dhegeysobuug.substack.com)"
         html_parts.append(
-            f'<p><strong>▶ Liiska Dhammaan Qaybaha (Playlist):</strong> '
-            f'<a href="{html.escape(playlist_url, quote=True)}">{html.escape(playlist_url)}</a></p>'
+            f'<p><strong>▶ Liiska Dhammaan Qaybaha:</strong> '
+            f'<a href="{html.escape(playlist_url, quote=True)}">{html.escape(link_label)}</a></p>'
         )
-        md_parts.append(f"**▶ Liiska Dhammaan Qaybaha (Playlist):** {playlist_url}")
+        md_parts.append(f"**▶ Liiska Dhammaan Qaybaha:** [{link_label}]({playlist_url})")
+        md_parts.append("")
+
+    if podcast_url:
+        pod_label = "Dhegeyso taxanaha oo dhan (dhegeysobuug.substack.com)"
+        html_parts.append(
+            f'<p><strong>🎧 Dhammaan Qaybaha Podcast-ka:</strong> '
+            f'<a href="{html.escape(podcast_url, quote=True)}">{html.escape(pod_label)}</a></p>'
+        )
+        md_parts.append(f"**🎧 Dhammaan Qaybaha Podcast-ka:** [{pod_label}]({podcast_url})")
         md_parts.append("")
 
     credits_parts = [f"Qore: {author}"]
-    if narrator:
-        credits_parts.append(f"Duubista: {narrator}")
+    if rights_holder and not is_third_party:
+        credits_parts.append(f"Duubista: {rights_holder}")
     credits_line = " • ".join(credits_parts)
     html_parts.append(f"<p><strong>Xogta Buugga:</strong> {html.escape(credits_line)}</p>")
     md_parts.append(f"**Xogta Buugga:** {credits_line}")

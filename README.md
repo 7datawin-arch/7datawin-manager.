@@ -13,6 +13,7 @@ Open-source, deterministic **Agent Skills** built for Somali creators, educators
 Organize, style, format, schedule, and publish Somali-language Substack publications—built from real production workflows for [`dhegeysobuug.substack.com`](https://dhegeysobuug.substack.com) (Podcast-tab Somali audiobooks) and [`somaliadmin.substack.com`](https://somaliadmin.substack.com) (structured Loom video courses & `AI Automation`).
 
 - **Non-destructive cleanup**: Unpublish posts to Drafts and hide unused nav tabs without ever deleting posts, sections, or subscribers.
+- **Explicit third-party audiobook attribution**: Credits external voice/recording rights holders naturally in Somali with clean clickable hyperlinks on their name (`Xuquuqda duubista iyo codka waxaa iska leh: [Maracadde Show](...)`), never bare raw YouTube URLs.
 - **Loom video course workaround**: Linked animated Loom GIF preview + native Substack CTA button (solving Substack's lack of native Loom iframe embeds).
 - **Lightweight ~3s looping promo GIFs**: Portable Python + Pillow generator (`scripts/make_promo_gif.py`) with uncropped proportional cover art, animated audio waveform, and `<500 KB` adaptive palette output.
 - **Deterministic post & schedule builders**: `scripts/build_substack_post.py` (HTML, Markdown, SEO metadata, standing Somali CTAs) and `scripts/plan_schedule.py` (timezone-aware native Substack scheduling with duplicate slug/URL checks).
@@ -73,6 +74,8 @@ python3 skills/somali-substack-publisher/scripts/make_promo_gif.py \
 somali-agent-skills/
 ├── README.md
 ├── LICENSE
+├── packages/
+│   └── somali-substack-publisher.skill
 └── skills/
     ├── somali-substack-publisher/
     │   ├── SKILL.md

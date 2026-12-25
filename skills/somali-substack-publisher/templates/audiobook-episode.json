@@ -7,9 +7,11 @@
     "Qaybta 2aad: Xaaladda Ankara iyo Istanbul",
     "Qaybta 3aad: Kacdoonkii Shacabka"
   ],
-  "playlistUrl": "https://dhegeysobuug.substack.com/podcast",
+  "thirdPartyRecording": true,
+  "rightsHolder": "Maracadde Show",
+  "playlistUrl": "https://www.youtube.com/playlist?list=PLexampleMaracaddeShow",
+  "podcastUrl": "https://dhegeysobuug.substack.com/podcast",
   "author": "Kamaal A. Cali",
-  "narrator": "Maracadde Show",
   "seoTitle": "Afgembigii Dhicisoobey — Buug Cod ah (Qaybta 1aad)",
   "seoDesc": "Dhegeyso qaybta 1aad ee buugga codka ah ee Afgembigii Dhicisoobey (Qisada Shirqoolkii Turkiga) oo Af-Soomaali ah — dhegeysobuug.substack.com.",
   "slug": "afgembigii-dhicisoobey-qaybta-1aad",
